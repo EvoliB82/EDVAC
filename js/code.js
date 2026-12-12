@@ -27,11 +27,21 @@ function initNavigation() {
 
 function initTheme() {
     const mode = document.querySelector("#theme-toggle");
+    if (mode) {
+        const themeSave = localStorage.getItem("theme");
+        if (themeSave === "dark") {
+            document.documentElement.classList.add("dark-theme");
+            mode.textContent = "☀️";
+        }
+        else {
+            document.documentElement.classList.remove("dark-theme");
+            mode.textContent = "🌙"; 
+        }
     mode.addEventListener("click", () => {
         if (document.documentElement.classList.contains("dark-theme")) {
             document.documentElement.classList.remove("dark-theme");
             mode.textContent = "🌙";
-            localStorage.setItem("theme", "blinding");
+            localStorage.setItem("theme", "light");
         }
         else {
             document.documentElement.classList.add("dark-theme");
@@ -39,11 +49,12 @@ function initTheme() {
             localStorage.setItem("theme", "dark");
         }
     });
-    const themeSave = localStorage.getItem("theme");
-}
+    }
+ }
 
 function init() {
     initNavigation();
+    initTheme();
 }
 
 document.addEventListener("DOMContentLoaded", () => {

@@ -1,0 +1,39 @@
+.component {
+    background-color : #FFFFFF;
+    border : 1px solid #DCE2EA;
+    border-radius : 16px;
+    padding : 16px;
+    cursor : pointer;
+    transition : all 0.2s ease;
+}
+
+.component:hover {
+    background-color : #E8F1FC;
+    border-color : 	#3478C8;
+    transform : translateY(-3px);
+}
+
+.component.selected{
+    background-color : #DCEBFA;
+    border-color : #2563A6;
+
+}
+
+#component-info{
+    background-color : #FFFFFF;
+    border-color : #DCE2EA;
+    border: 1px solid #DCE2EA;
+    border-radius : 16px;
+    padding : 24px;
+    max-width : 600px;
+    margin-top : 24px;
+}
+
+.components-container {
+    display : grid;
+    grid-template-columns : repeat(3, 1fr);
+    gap : 16px;
+}
+
+
+
