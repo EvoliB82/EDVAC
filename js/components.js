@@ -158,7 +158,7 @@ function displayComponent(componentId) {
     const role = panel.querySelector(".role");
 
     if (!title || !description || !role) {
-        console.warn("Titre, descrption ou role introuvable");
+        console.warn("Titre, description ou role introuvable");
         return;
     }
 
