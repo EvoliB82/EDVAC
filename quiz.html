@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Architecture de Von Neumann</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="quiz.css">
+    <script src="quiz.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Architecture de Von Neumann</h1>
+
+        <nav>
+            <a href="/index.html">Accueil</a>
+            <a href="/composants.html">Composants</a>
+            <a href="/cycle.html">Cycle d'instruction</a>
+            <a href="/materiel.html">Matériel</a>
+            <a href="/quiz.html">Quiz</a>
+        </nav>
+
+        <button id="theme-toggle" type="button">🌙</button>
+    </header>
+
+    <main>
+        <section id="quiz-container">
+            <p>Question <span id="question-number"></span>/10</p>
+
+            <h2 id="question"></h2>
+
+            <div id="answers"></div>
+
+            <p id="feedback"></p>
+
+            <button id="next-button" type="button">Suivant</button>
+        </section>
+
+        <section id="result" hidden>
+            <h2>Quiz terminé !</h2>
+
+            <p>Ton score :</p>
+            <p id="score-display"></p>
+
+            <button id="reset-button" type="button">
+                Recommencer
+            </button>
+        </section>
+    </main>
+
+    <script src="js/quiz.js" defer></script>
+    <script src="js/code.js"></script>
+</body>
+</html>
