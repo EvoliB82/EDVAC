@@ -17,6 +17,10 @@ function initNavigation() {
         actuelle = document.querySelector('a[href="/materiel.html"]');
     }
 
+    else if (page.endsWith("/simulator/simulator.html")) {
+        actuelle = document.querySelector('a[href="simulator.html"]');
+    }
+
     else {
         console.log("Page non détectée");
     }

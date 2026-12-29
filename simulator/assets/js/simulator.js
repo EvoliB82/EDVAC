@@ -13,7 +13,7 @@ function initSimulator() {
     const pauseButton = document.querySelector("#pause");
     const stopButton = document.querySelector("#stop");
     const stepButton = document.querySelector("#step");
-    const clearMemoryButton = DocumentTimeline.querySelctor("#clear-memory");
+    const clearMemoryButton = document.querySelector("#clear-memory");
 
     runButton.addEventListener("click", run);
 
@@ -24,20 +24,23 @@ function initSimulator() {
     stepButton.addEventListener("click", step);
 
     clearMemoryButton.addEventListener("click", clearMemory);
+
+    updateUI();
 }
 
 function run() {
     if (cpu.state.isRunning) {
         return false;
     }
-
     cpu.state.isRunning = true;
+    updateUI();
     executionInterval =    setInterval(() => {
         const runSuccess = cpu.step();
         if (!runSuccess || !cpu.state.isRunning) {
             clearInterval(executionInterval);
             executionInterval = null;   
         }
+        updateUI();
     }, 1000/cpuFrequency);
 }
 
@@ -48,6 +51,7 @@ function pause() {
     clearInterval(executionInterval);
     executionInterval = null; 
     cpu.state.isRunning = false;
+    updateUI();
 }
 
 function stop() {
@@ -57,6 +61,7 @@ function stop() {
    
     executionInterval = null;
     cpu.reset();
+    updateUI();
 }
 
 function step() {
@@ -65,6 +70,7 @@ function step() {
     }
 
     cpu.step();
+    updateUI();
 }
 
 function clearMemory() {
@@ -77,10 +83,27 @@ function updateUI() {
     const irValue = document.querySelector("#ir-value");
     const accValue = document.querySelector("#acc-value");
     const cpuStatus = document.querySelector("#cpu-status");
+    let irValueDisplayed = "--";
+    let stateValueDisplayed = "Stopped";
+
+    if (!(cpu.registers.ir === null)) {
+        irValueDisplayed = cpu.registers.ir;
+    }
+
+
+    if (cpu.state.isRunning) {
+        stateValueDisplayed = "Running";
+    }
+
 
     pcValue.textContent = `pc : ${cpu.registers.pc}`;
-    irValue.textContent = `ir : ${cpu.registers.ir}`;
+    irValue.textContent = `ir : ${irValueDisplayed}`;
     accValue.textContent = `acc : ${cpu.registers.acc}`;
-    cpuStatus.textContent = `CPU state : ${cpu.state.isRunning}`;
+    cpuStatus.textContent = `CPU state : ${stateValueDisplayed}`;
 
+}
+
+function loadProgram() {
+    const programInput = document.querySelector("#program-input");
+    const program = programInput.value;
 }

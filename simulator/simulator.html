@@ -5,16 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Titre de la page - EDVAC</title>
-
+    <title>Simulateur VN-8 - EDVAC</title>
 
     <link rel="stylesheet" href="../assets/css/style.css">
-
-
 </head>
 
 <body>
-
 
     <header>
         <h1>EDVAC - Architecture de Von Neumann</h1>
@@ -31,19 +27,81 @@
         </nav>
     </header>
 
-    <!-- Contenu spécifique à chaque page -->
     <main>
 
-        <h2>Titre de la page</h2>
+        <h2>Simulateur VN-8</h2>
 
-        <!-- Votre contenu ici -->
+        <p>
+            Simulateur pédagogique d'un processeur 8 bits basé sur
+            l'architecture de Von Neumann.
+        </p>
+
+        <section id="cpu-controls">
+            <h3>Commandes</h3>
+
+            <button id="run" type="button">Run</button>
+            <button id="pause" type="button">Pause</button>
+            <button id="stop" type="button">Stop</button>
+            <button id="step" type="button">Step</button>
+            <button id="clear-memory" type="button">Clear Memory</button>
+        </section>
+
+
+        <section id="cpu-state">
+            <h3>État du processeur</h3>
+
+            <p id="cpu-status">CPU state : Stopped</p>
+        </section>
+
+
+        <section id="registers">
+            <h3>Registres</h3>
+
+            <div class="register">
+                <h4>Program Counter (PC)</h4>
+                <p id="pc-value">PC : 0</p>
+            </div>
+
+            <div class="register">
+                <h4>Instruction Register (IR)</h4>
+                <p id="ir-value">IR : --</p>
+            </div>
+
+            <div class="register">
+                <h4>Accumulator (ACC)</h4>
+                <p id="acc-value">ACC : 0</p>
+            </div>
+        </section>
+
+
+        <section id="memory">
+            <h3>Mémoire principale</h3>
+
+            <p>256 octets — Adresses de 0 à 255</p>
+
+            <div id="memory-display">
+
+            </div>
+        </section>
+
+        <section id="program-loader">
+            <h3>Chargement du programme</h3>
+
+            <p>Cette zone permettra de charger un programme dans la mémoire.</p>
+
+            <textarea
+                id="program-input"
+                placeholder="Exemple : LOAD 10&#10;ADD 11&#10;STORE 12&#10;HALT"
+                rows="6"
+            ></textarea>
+
+            <button id="load-program" type="button">Load Program</button>
+        </section>
 
     </main>
 
-
     <script src="../assets/js/code.js"></script>
     <script type="module" src="assets/js/simulator.js"></script>
-
 
 </body>
 </html>
