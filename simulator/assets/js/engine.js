@@ -1,4 +1,4 @@
-let cpu = {
+export let cpu = {
     registers : {
     pc: 0,
     ir: null,
@@ -173,6 +173,15 @@ let cpu = {
     },
 
     reset() {
+        this.registers.pc = 0;
+        this.registers.acc = 0;
+        this.state.isRunning = false;
+        this.registers.ir = null;
+        this.state.decodedInstruction = null;
+    },
 
+    clearMemory() {
+        this.memory.fill(0);
     },
 };
+
