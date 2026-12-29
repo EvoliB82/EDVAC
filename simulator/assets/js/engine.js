@@ -76,6 +76,7 @@ export let cpu = {
             }
 
             case 0xFF: {
+                this.state.isRunning = false;
                 return {
                     operation : "HALT"
                 }
@@ -158,11 +159,8 @@ export let cpu = {
     },
 
     step() {
-        if (!this.state.isRunning) {
-            return false;
-        }
-        let fetchState = this.fetch();
-        if (!(fetchState)) {
+         let fetchState = this.fetch();
+         if (!(fetchState)) {
             return false;
         }
         let executeState = this.execute();
