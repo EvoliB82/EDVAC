@@ -99,6 +99,17 @@ const QUESTIONS = [
         correctAnswer: 2,
         explanation: "Les instructions et les données sont stockées dans une mémoire commune, ce qui caractérise cette architecture."
     }
+
+    {
+        question: "Une fois qu'un ordinateur a terminé tous ses calculs, que mérite-t-il ?",
+        answers: [
+            "Une pause bien méritée.",
+            "Une petite récompense pour ses efforts.",
+            "Un dernier clic pour célébrer son travail."
+        ],
+        correct: 2,
+        rickroll: true
+    }
 ];
 
 let currentQuestionIndex = 0;
@@ -135,6 +146,16 @@ function checkAnswer(userIndex) {
     let currentQuestion = QUESTIONS[currentQuestionIndex];
     if (hasAnswered) {
         return;
+    }
+    if (QUESTIONS[currentQuestion].rickroll && selectedAnswer === 2) {
+        const video = document.createElement("video");
+
+        video.src = "assets/videos/surprise.mp4";
+        video.controls = true;
+        video.autoplay = true;
+        video.style.width = "100%";
+
+        document.body.appendChild(video);
     }
     if(currentQuestion.correctAnswer === userIndex) {
         score += 1;

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Les composants - EDVAC</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/component.css">
+</head>
+
+<body>
+    <header>
+        <h1>EDVAC - Architecture de Von Neumann</h1>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="composants.html">Composants</a>
+            <a href="cycle.html">Cycle d'instruction</a>
+            <a href="quiz.html">Quiz</a>
+
+            <button id="theme-toggle" aria-label="Changer de thème">
+            </button>
+        </nav>
+    </header>
+
+
+    <main>
+
+
+        <section class="intro card">
+            <h2>Les composants de l'ordinateur</h2>
+
+            <p>
+                Un ordinateur est constitué de plusieurs composants
+                qui travaillent ensemble pour exécuter des programmes
+                et traiter des informations.
+            </p>
+
+            <p>
+                Dans l'architecture de Von Neumann, le processeur,
+                la mémoire et les dispositifs d'entrée-sortie
+                communiquent grâce à différents bus.
+            </p>
+
+            <p>
+                Cliquez sur un composant pour découvrir son fonctionnement.
+            </p>
+        </section>
+
+
+
+        <section class="component-section">
+
+            <h2>1. Le processeur et ses composants</h2>
+
+            <p>
+                Le processeur (CPU) exécute les instructions
+                des programmes. Il contient plusieurs éléments
+                qui assurent le traitement des informations.
+            </p>
+
+            <div class="components-grid">
+
+                <button type="button" class="component" id="cpu">
+                    Processeur (CPU)
+                </button>
+
+                <button type="button" class="component" id="alu">
+                    Unité arithmétique et logique (UAL)
+                </button>
+
+                <button type="button" class="component" id="control-unit">
+                    Unité de contrôle
+                </button>
+
+                <button type="button" class="component" id="acc">
+                    Accumulateur (ACC)
+                </button>
+
+                <button type="button" class="component" id="pc">
+                    Compteur ordinal (PC)
+                </button>
+
+                <button type="button" class="component" id="ir">
+                    Registre d'instruction (IR)
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section class="component-section">
+
+            <h2>2. La mémoire et les bus</h2>
+
+            <p>
+                La mémoire conserve les instructions et les données.
+                Les bus permettent aux différents composants
+                de communiquer entre eux.
+            </p>
+
+            <div class="components-grid">
+
+                <button type="button" class="component" id="memory">
+                    Mémoire centrale
+                </button>
+
+                <button type="button" class="component" id="data-bus">
+                    Bus de données
+                </button>
+
+                <button type="button" class="component" id="address-bus">
+                    Bus d'adresses
+                </button>
+
+                <button type="button" class="component" id="control-bus">
+                    Bus de contrôle
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="component-section">
+
+            <h2>3. Les composants matériels</h2>
+
+            <p>
+                L'ordinateur possède également des composants
+                physiques qui assurent son fonctionnement.
+            </p>
+
+            <div class="components-grid">
+
+                <button type="button" class="component" id="motherboard">
+                    Carte mère
+                </button>
+
+                <button type="button" class="component" id="ram">
+                    Mémoire vive (RAM)
+                </button>
+
+                <button type="button" class="component" id="storage">
+                    Stockage (SSD / HDD)
+                </button>
+
+                <button type="button" class="component" id="gpu">
+                    Carte graphique (GPU)
+                </button>
+
+                <button type="button" class="component" id="psu">
+                    Bloc d'alimentation
+                </button>
+
+                <button type="button" class="component" id="cooling">
+                    Système de refroidissement
+                </button>
+
+                <button type="button" class="component" id="optical-drive">
+                    Lecteur optique
+                </button>
+
+                <button type="button" class="component" id="expansion-card">
+                    Carte d'extension
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="component-section">
+
+            <h2>4. Les périphériques d'entrée et de sortie</h2>
+
+            <p>
+                Les périphériques permettent à l'utilisateur
+                de communiquer avec l'ordinateur.
+            </p>
+
+            <div class="components-grid">
+
+                <button type="button" class="component" id="input-output">
+                    Entrées / sorties
+                </button>
+
+                <button type="button" class="component" id="keyboard">
+                    Clavier
+                </button>
+
+                <button type="button" class="component" id="mouse">
+                    Souris
+                </button>
+
+                <button type="button" class="component" id="monitor">
+                    Écran
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section class="info-panel" id="component-info">
+
+            <h2>Informations sur le composant</h2>
+
+            <h3>Découvrez les composants</h3>
+
+            <p class="description">
+                Sélectionnez un composant ci-dessus pour découvrir
+                son fonctionnement.
+            </p>
+
+            <p class="role"></p>
+
+        </section>
+
+    </main>
+
+
+    <script src="assets/js/code.js"></script>
+    <script src="assets/js/components.js"></script>
+
+</body>
+</html>
