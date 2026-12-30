@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Accueil - EDVAC</title>
+
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+
+    <link rel="stylesheet" href="assets/css/acceuil.css">
+</head>
+
+<body>
+
+
+    <header>
+        <h1>EDVAC - Architecture de Von Neumann</h1>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="composants.html">Composants</a>
+            <a href="cycle.html">Cycle d'instruction</a>
+            <a href="materiel.html">Matériel</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="simulator/simulator.html">Simulateur</a>
+
+            <button id="theme-toggle" type="button">🌙</button>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <section class="hero">
+            <span class="eyebrow">Découvrir l'informatique</span>
+
+            <h1>Comprendre l'architecture de Von Neumann</h1>
+
+            <p>
+                Comment un ordinateur arrive-t-il à exécuter un programme ?
+                Découvre les grands principes de son fonctionnement :
+                le processeur, la mémoire, les échanges d'informations
+                et le cycle d'instruction.
+            </p>
+
+            <div class="hero-actions">
+                <a class="action primary" href="composants.html">
+                    Découvrir les composants <span>↗</span>
+                </a>
+
+                <a class="action" href="#explorer">
+                    Explorer le site <span>↓</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="component-section" id="explorer">
+
+            <div class="section-heading">
+                <span class="section-kicker">Le fonctionnement en bref</span>
+
+                <h2>Les éléments essentiels</h2>
+
+                <p>
+                    Dans cette architecture, les instructions et les données
+                    sont stockées dans la mémoire. Le processeur vient chercher
+                    les instructions, les interprète puis les exécute.
+                </p>
+            </div>
+
+            <div class="components-grid">
+
+                <a class="component" href="composants.html">
+                    <span>
+                        01 · Le processeur
+                        <small>Il interprète et exécute les instructions.</small>
+                    </span>
+                    <span class="component-arrow">↗</span>
+                </a>
+
+                <a class="component" href="composants.html">
+                    <span>
+                        02 · La mémoire
+                        <small>Elle conserve les programmes et les données.</small>
+                    </span>
+                    <span class="component-arrow">↗</span>
+                </a>
+
+                <a class="component" href="composants.html">
+                    <span>
+                        03 · Les entrées / sorties
+                        <small>Elles permettent de communiquer avec l'extérieur.</small>
+                    </span>
+                    <span class="component-arrow">↗</span>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="component-section">
+
+            <div class="section-heading">
+                <span class="section-kicker">Parcours de découverte</span>
+
+                <h2>Explore les différentes parties</h2>
+
+                <p>
+                    Chaque rubrique présente une partie du fonctionnement
+                    de l'ordinateur. Clique sur une carte pour accéder
+                    à la page correspondante.
+                </p>
+            </div>
+
+            <div class="components-grid">
+
+                <a class="component" href="composants.html">
+                    <span>
+                        Les composants
+                        <small>Découvrir le rôle des éléments de l'ordinateur.</small>
+                    </span>
+                    <span class="component-arrow">↗</span>
+                </a>
+
+                <a class="component" href="cycle.html">
+                    <span>
+                        Le cycle d'instruction
+                        <small>Comprendre les étapes d'exécution d'une instruction.</small>
+                    </span>
+                    <span class="component-arrow">↗</span>
+                </a>
+
+                <a class="component" href="materiel.html">
+                    <span>
+                        Le matériel
+                        <small>Observer l'organisation physique de l'ordinateur.</small>
+                    </span>
+                    <span class="component-arrow">↗</span>
+                </a>
+
+                <a class="component" href="quiz.html">
+                    <span>
+                        Le quiz
+                        <small>Tester ses connaissances de manière interactive.</small>
+                    </span>
+                    <span class="component-arrow">↗</span>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="info-panel">
+
+            <span class="info-label">À retenir</span>
+
+            <h2>Une architecture fondée sur la coopération</h2>
+
+            <p>
+                Le processeur, la mémoire et les périphériques ont des rôles
+                différents, mais ils travaillent ensemble. Les bus assurent
+                la circulation des données, des adresses et des signaux
+                de commande entre les composants.
+            </p>
+
+        </section>
+
+    </main>
+    
+    <script src="assets/js/code.js"></script>
+
+</body>
+</html>
