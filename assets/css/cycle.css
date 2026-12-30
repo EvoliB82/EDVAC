@@ -1,0 +1,551 @@
+
+.cycle-page {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+
+
+.cycle-hero {
+    max-width: 850px;
+    padding: 65px 0 75px;
+}
+
+.cycle-hero h2 {
+    margin: 12px 0 20px;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+}
+
+.cycle-hero p {
+    max-width: 750px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.section-kicker {
+    display: block;
+    color: var(--accent-color);
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+}
+
+.cycle-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 12px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 650;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.cycle-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-color);
+}
+
+.cycle-section {
+    margin: 65px 0;
+}
+
+.section-heading {
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    margin: 10px 0;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+
+.section-heading p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+
+
+.cycle-phases {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.phase-card {
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    background: var(--card-background);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.phase-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-color);
+}
+
+.phase-card.current-phase {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px var(--accent-color);
+}
+
+.phase-number {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.phase-card h3 {
+    margin: 0 0 15px;
+    font-size: 1.25rem;
+}
+
+.phase-card h3 span {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.phase-card p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+
+
+.cycle-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    background: var(--card-background);
+}
+
+.flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    min-width: 120px;
+    text-align: center;
+}
+
+.flow-step span {
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    font-weight: 750;
+}
+
+.flow-step strong {
+    font-size: 1.1rem;
+}
+
+.flow-step small {
+    color: var(--text-secondary);
+}
+
+.flow-arrow {
+    color: var(--accent-color);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.repeat-arrow {
+    font-size: 2rem;
+}
+
+.cycle-caption {
+    margin-top: 18px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.7;
+}
+
+
+
+.example-card {
+    display: grid;
+    gap: 0;
+    padding: 10px 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    background: var(--card-background);
+}
+
+.example-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 22px 0;
+}
+
+.example-step + .example-step {
+    border-top: 1px solid var(--border-color);
+}
+
+.example-number {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    color: white;
+    background: var(--accent-color);
+    font-weight: 750;
+}
+
+.example-step h3 {
+    margin: 0 0 8px;
+}
+
+.example-step p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.example-step code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--border-color);
+}
+
+
+
+.cycle-simulator {
+    padding: 28px;
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    background: var(--card-background);
+}
+
+.simulator-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.simulator-toolbar h3 {
+    margin: 0 0 6px;
+}
+
+.simulator-toolbar p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.simulator-tag {
+    padding: 7px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    color: var(--accent-color);
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+}
+
+.cycle-status {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+}
+
+.cycle-status span {
+    color: var(--text-secondary);
+}
+
+.cycle-status strong {
+    color: var(--accent-color);
+    text-transform: uppercase;
+}
+
+.simulator-phases {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.simulator-phase {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.simulator-phase span {
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    font-weight: 750;
+}
+
+.simulator-phase strong {
+    font-size: 0.9rem;
+}
+
+.simulator-phase.current-phase {
+    border-color: var(--accent-color);
+    background: var(--border-color);
+}
+
+.registers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.register-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.register-card span {
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.register-card strong {
+    font-size: 1.7rem;
+    overflow-wrap: anywhere;
+}
+
+.register-card small {
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.simulator-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.simulator-controls button {
+    cursor: pointer;
+}
+
+
+.memory-section {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border-color);
+}
+
+.memory-heading {
+    margin-bottom: 15px;
+}
+
+.memory-heading h3 {
+    margin-bottom: 6px;
+}
+
+.memory-heading p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+#memory-display {
+    max-height: 430px;
+    overflow: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+}
+
+.memory-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.memory-table th,
+.memory-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.memory-table th {
+    position: sticky;
+    top: 0;
+    background: var(--card-background);
+    font-size: 0.85rem;
+}
+
+.memory-table td:first-child {
+    width: 90px;
+    color: var(--text-secondary);
+    font-weight: 650;
+}
+
+.memory-cell-input {
+    width: 100%;
+    max-width: 180px;
+    padding: 7px 9px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+}
+
+.memory-cell-input:focus {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 1px;
+}
+
+.memory-cell-input:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.component-roles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.component-roles article {
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+    background: var(--card-background);
+}
+
+.component-roles h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+}
+
+.component-roles p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+
+
+.cycle-conclusion {
+    margin: 70px 0 50px;
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    background: var(--card-background);
+}
+
+.cycle-conclusion h2 {
+    margin: 12px 0;
+}
+
+.cycle-conclusion p {
+    max-width: 850px;
+    margin-bottom: 0;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+
+@media (max-width: 850px) {
+    .cycle-phases,
+    .component-roles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cycle-flow {
+        gap: 12px;
+        padding: 22px 12px;
+    }
+
+    .flow-step {
+        min-width: 90px;
+    }
+}
+
+@media (max-width: 600px) {
+    .cycle-hero {
+        padding: 45px 0 55px;
+    }
+
+    .cycle-section {
+        margin: 45px 0;
+    }
+
+    .cycle-phases,
+    .component-roles {
+        grid-template-columns: 1fr;
+    }
+
+    .cycle-flow {
+        flex-direction: column;
+    }
+
+    .flow-arrow {
+        transform: rotate(90deg);
+    }
+
+    .registers-grid {
+        gap: 8px;
+    }
+
+    .register-card {
+        padding: 15px 5px;
+    }
+
+    .register-card strong {
+        font-size: 1.3rem;
+    }
+
+    .simulator-phases {
+        grid-template-columns: 1fr;
+    }
+
+    .simulator-toolbar {
+        align-items: flex-start;
+    }
+
+    .cycle-simulator {
+        padding: 18px;
+    }
+
+    .cycle-conclusion {
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .phase-card,
+    .cycle-link,
+    .simulator-phase {
+        transition: none;
+    }
+}

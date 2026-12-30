@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+
+    <title>Cycle d'instruction - EDVAC</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/cycle.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>EDVAC - Architecture de Von Neumann</h1>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="composants.html">Composants</a>
+            <a href="cycle.html">Cycle d'instruction</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="simulator/simulator.html">Simulateur</a>
+
+            <button id="theme-toggle" type="button">🌙</button>
+        </nav>
+    </header>
+
+    <main class="cycle-page">
+
+        <section class="cycle-hero">
+            <span class="section-kicker">COMPRENDRE LE PROCESSEUR</span>
+            <h2>Le cycle d'instruction</h2>
+
+            <p>
+                Comment un ordinateur exécute-t-il les instructions d'un programme ?
+                Pour fonctionner, le processeur répète continuellement un cycle
+                composé de trois étapes : le chargement, le décodage et l'exécution.
+            </p>
+
+            <a class="cycle-link" href="#demonstration">
+                Découvrir le cycle interactif <span>↓</span>
+            </a>
+        </section>
+
+        <section class="cycle-section">
+            <div class="section-heading">
+                <span class="section-kicker">FONCTIONNEMENT</span>
+                <h2>Les trois étapes du cycle</h2>
+                <p>Chaque instruction passe successivement par ces trois phases.</p>
+            </div>
+
+            <div class="cycle-phases">
+
+                <article class="phase-card" id="fetch-step">
+                    <span class="phase-number">01</span>
+                    <h3>Chargement <span>Fetch</span></h3>
+                    <p>
+                        Le processeur récupère une instruction dans la mémoire vive.
+                        Le compteur ordinal (PC) indique l'adresse à laquelle
+                        se trouve cette instruction.
+                    </p>
+                    <p>
+                        L'instruction est placée dans le registre d'instruction (IR),
+                        puis le compteur ordinal est incrémenté pour préparer
+                        la récupération suivante.
+                    </p>
+                </article>
+
+                <article class="phase-card" id="decode-step">
+                    <span class="phase-number">02</span>
+                    <h3>Décodage <span>Decode</span></h3>
+                    <p>
+                        L'unité de commande analyse l'instruction récupérée
+                        afin d'identifier l'opération à effectuer.
+                    </p>
+                    <p>
+                        Elle détermine les données nécessaires et les composants
+                        qui devront intervenir, comme l'UAL ou les registres.
+                    </p>
+                </article>
+
+                <article class="phase-card" id="execute-step">
+                    <span class="phase-number">03</span>
+                    <h3>Exécution <span>Execute</span></h3>
+                    <p>
+                        Le processeur réalise l'opération demandée.
+                        Si l'instruction nécessite un calcul, l'UAL effectue
+                        l'opération arithmétique ou logique.
+                    </p>
+                    <p>
+                        Le résultat est ensuite enregistré dans un registre
+                        ou dans la mémoire.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="cycle-section">
+            <div class="section-heading">
+                <span class="section-kicker">VUE D'ENSEMBLE</span>
+                <h2>Le cycle en résumé</h2>
+            </div>
+
+            <div class="cycle-flow">
+                <div class="flow-step">
+                    <span>01</span>
+                    <strong>Fetch</strong>
+                    <small>Récupération</small>
+                </div>
+
+                <span class="flow-arrow">→</span>
+
+                <div class="flow-step">
+                    <span>02</span>
+                    <strong>Decode</strong>
+                    <small>Analyse</small>
+                </div>
+
+                <span class="flow-arrow">→</span>
+
+                <div class="flow-step">
+                    <span>03</span>
+                    <strong>Execute</strong>
+                    <small>Exécution</small>
+                </div>
+
+                <span class="flow-arrow repeat-arrow">↻</span>
+            </div>
+
+            <p class="cycle-caption">
+                Une fois l'exécution terminée, le processeur recommence
+                le cycle avec l'instruction suivante, sauf si le programme s'arrête.
+            </p>
+        </section>
+
+        <section class="cycle-section">
+            <div class="section-heading">
+                <span class="section-kicker">MISE EN PRATIQUE</span>
+                <h2>Exemple : effectuer une addition</h2>
+                <p>
+                    Prenons un programme qui doit additionner les nombres 5 et 3.
+                </p>
+            </div>
+
+            <div class="example-card">
+                <div class="example-step">
+                    <span class="example-number">1</span>
+                    <div>
+                        <h3>Chargement</h3>
+                        <p>
+                            Le processeur récupère l'instruction <code>ADD 11</code>
+                            dans la mémoire et la place dans le registre d'instruction.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="example-step">
+                    <span class="example-number">2</span>
+                    <div>
+                        <h3>Décodage</h3>
+                        <p>
+                            L'unité de commande comprend qu'il faut additionner
+                            le contenu de l'adresse mémoire 11 à l'accumulateur.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="example-step">
+                    <span class="example-number">3</span>
+                    <div>
+                        <h3>Exécution</h3>
+                        <p>
+                            L'UAL réalise l'addition : 5 + 3 = 8.
+                            Le résultat est placé dans l'accumulateur.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cycle-section" id="demonstration">
+            <div class="section-heading">
+                <span class="section-kicker">EXPÉRIMENTATION</span>
+                <h2>Observer le cycle en action</h2>
+                <p>
+                    Lance le programme et observe le processeur effectuer
+                    chaque étape de son cycle d'instruction.
+                </p>
+            </div>
+
+            <div class="cycle-simulator">
+
+                <div class="simulator-toolbar">
+                    <div>
+                        <h3>Processeur pédagogique</h3>
+                        <p>Programme d'addition : 5 + 3</p>
+                    </div>
+                    <span class="simulator-tag">EDVAC</span>
+                </div>
+
+                <div class="cycle-status">
+                    <span>Étape actuelle</span>
+                    <strong id="current-step">fetch</strong>
+                </div>
+
+                <div class="simulator-phases">
+                    <div class="simulator-phase" id="fetch-phase">
+                        <span>01</span>
+                        <strong>Fetch</strong>
+                    </div>
+
+                    <div class="simulator-phase" id="decode-phase">
+                        <span>02</span>
+                        <strong>Decode</strong>
+                    </div>
+
+                    <div class="simulator-phase" id="execute-phase">
+                        <span>03</span>
+                        <strong>Execute</strong>
+                    </div>
+                </div>
+
+                <div class="registers-grid">
+
+                    <div class="register-card">
+                        <span>PC</span>
+                        <strong id="pc-display">0</strong>
+                        <small>Compteur ordinal</small>
+                    </div>
+
+                    <div class="register-card">
+                        <span>IR</span>
+                        <strong id="ir-display">—</strong>
+                        <small>Registre d'instruction</small>
+                    </div>
+
+                    <div class="register-card">
+                        <span>ACC</span>
+                        <strong id="acc-display">0</strong>
+                        <small>Accumulateur</small>
+                    </div>
+
+                </div>
+
+                <div class="simulator-controls">
+                    <button id="next-button" type="button">Étape suivante</button>
+                    <button id="auto-button" type="button">Automatique</button>
+                    <button id="pause-button" type="button">Pause</button>
+                    <button id="reset-button" type="button">Réinitialiser</button>
+                </div>
+
+                <div class="memory-section">
+                    <div class="memory-heading">
+                        <h3>Mémoire vive</h3>
+                        <p>Tu peux modifier les valeurs lorsque le cycle est arrêté.</p>
+                    </div>
+
+                    <div id="memory-display"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="cycle-section">
+            <div class="section-heading">
+                <span class="section-kicker">ARCHITECTURE</span>
+                <h2>Le rôle des composants</h2>
+            </div>
+
+            <div class="component-roles">
+
+                <article>
+                    <h3>La mémoire</h3>
+                    <p>Conserve les instructions et les données du programme.</p>
+                </article>
+
+                <article>
+                    <h3>Le compteur ordinal (PC)</h3>
+                    <p>Indique l'adresse de la prochaine instruction à récupérer.</p>
+                </article>
+
+                <article>
+                    <h3>Le registre d'instruction (IR)</h3>
+                    <p>Conserve l'instruction actuellement récupérée.</p>
+                </article>
+
+                <article>
+                    <h3>L'unité de commande</h3>
+                    <p>Décode les instructions et organise leur exécution.</p>
+                </article>
+
+                <article>
+                    <h3>L'UAL</h3>
+                    <p>Effectue les opérations arithmétiques et logiques.</p>
+                </article>
+
+                <article>
+                    <h3>Les bus</h3>
+                    <p>Permettent la circulation des données et des signaux entre les composants.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="cycle-conclusion">
+            <span class="section-kicker">À RETENIR</span>
+            <h2>Un fonctionnement cyclique</h2>
+            <p>
+                Le cycle d'instruction permet au processeur de récupérer,
+                comprendre et exécuter les instructions d'un programme.
+                Ces trois étapes se répètent continuellement pour permettre
+                à l'ordinateur de réaliser les tâches demandées.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>EDVAC · Architecture de Von Neumann · Cycle d'instruction</p>
+    </footer>
+
+    <script src="assets/js/code.js"></script>
+    <script src="assets/js/cycle.js"></script>
+
+</body>
+</html>
