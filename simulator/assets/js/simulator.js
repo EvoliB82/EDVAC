@@ -18,6 +18,8 @@ function initSimulator() {
     const stepButton = document.querySelector("#step");
     const clearMemoryButton = document.querySelector("#clear-memory");
     const loadProgramButton = document.querySelector("#load-program");
+    const cpuFrequencyInput = document.querySelector("#cpu-frequency");
+    const loadingFrequencyInput = document.querySelector("#loading-frequency");
 
     runButton.addEventListener("click", run);
     pauseButton.addEventListener("click", pause);
@@ -26,6 +28,12 @@ function initSimulator() {
     clearMemoryButton.addEventListener("click", clearMemory);
     loadProgramButton.addEventListener("click", loadProgram);
     programFileInput.addEventListener("change", loadTextFile);
+    cpuFrequencyInput.addEventListener("change", () => {
+        cpuFrequency = Number(cpuFrequencyInput.value);
+    });
+    loadingFrequencyInput.addEventListener("change", () => {
+        loadingFrequency = Number(loadingFrequencyInput.value);
+    });
 
     updateUI();
     initMemoryDisplay();
@@ -223,15 +231,15 @@ function loadProgram() {
 function loadTextFile(event) {
     const file = event.target.files[0];
 
-    if (!file.name.toLowerCase().endsWith(".txt")) {
-        programStatus.textContent = "Veuillez sélectionner un fichier .txt";
-        return;
-    }
-
     if (!file) {
         return;
     }
 
+    if (!file.name.toLowerCase().endsWith(".txt")) {
+        programStatus.textContent = "Veuillez sélectionner un fichier .txt";
+        return;
+    }
+    
     const reader = new FileReader();
 
     reader.onload = () => {

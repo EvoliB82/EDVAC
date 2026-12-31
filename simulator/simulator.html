@@ -82,6 +82,32 @@
                     </button>
                 </section>
 
+                <div class="frequency-settings">
+
+                    <div class="frequency-control">
+                        <label for="loading-frequency">Fréquence de chargement</label>
+                        <select id="loading-frequency">
+                            <option value="0.2">0,2 octet/s</option>
+                            <option value="0.5">0,5 octet/s</option>
+                            <option value="1" selected>1 octet/s</option>
+                            <option value="2">2 octets/s</option>
+                            <option value="5">5 octets/s</option>
+                        </select>
+                    </div>
+
+                    <div class="frequency-control">
+                        <label for="cpu-frequency">Fréquence du processeur</label>
+                        <select id="cpu-frequency">
+                            <option value="0.2">0,2 instruction/s</option>
+                            <option value="0.5">0,5 instruction/s</option>
+                            <option value="1" selected>1 instruction/s</option>
+                            <option value="2">2 instructions/s</option>
+                            <option value="5">5 instructions/s</option>
+                        </select>
+                    </div>
+
+                </div>
+
                 <section id="registers" class="panel">
                     <div class="panel-heading">
                         <span class="panel-icon">▤</span>

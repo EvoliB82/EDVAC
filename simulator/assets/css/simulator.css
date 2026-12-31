@@ -439,3 +439,34 @@
         width: 100%;
     }
 }
+
+
+.frequency-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.frequency-control {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.frequency-control label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.frequency-control select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
