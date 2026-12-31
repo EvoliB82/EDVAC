@@ -90,3 +90,45 @@ console.log("Résultat step :", result);
 console.log("PC :", cpu.registers.pc);
 console.log("ACC :", cpu.registers.acc);
 console.log("isRunning :", cpu.state.isRunning);
+
+
+function testLOADI() {
+    cpu.reset();
+    cpu.clearMemory();
+
+    // Programme :
+    // LOADI 5
+    // STORE 10
+    // LOADI 7
+    // ADD 10
+    // STORE 11
+    // HALT
+
+    cpu.memory[0] = 0x04;
+    cpu.memory[1] = 5;
+    cpu.memory[2] = 0x03;
+    cpu.memory[3] = 10;
+    cpu.memory[4] = 0x04;
+    cpu.memory[5] = 7;
+    cpu.memory[6] = 0x02;
+    cpu.memory[7] = 10;
+    cpu.memory[8] = 0x03;
+    cpu.memory[9] = 11;
+    cpu.memory[10] = 0xFF;
+
+    cpu.state.isRunning = true;
+
+    while (cpu.state.isRunning) {
+        if (!cpu.step()) {
+            break;
+        }
+    }
+
+    console.log("Test LOADI :");
+    console.log("ACC attendu : 12 | obtenu :", cpu.registers.acc);
+    console.log("RAM[10] attendue : 5 | obtenue :", cpu.memory[10]);
+    console.log("RAM[11] attendue : 12 | obtenue :", cpu.memory[11]);
+    console.log("PC attendu : 11 | obtenu :", cpu.registers.pc);
+}
+
+testLOADI();

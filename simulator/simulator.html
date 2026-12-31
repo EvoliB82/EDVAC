@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -8,6 +9,7 @@
     <title>Simulateur VN-8 - EDVAC</title>
 
     <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/simulator.css">
 </head>
 
 <body>
@@ -20,82 +22,174 @@
             <a href="../composants.html">Composants</a>
             <a href="../cycle.html">Cycle d'instruction</a>
             <a href="../quiz.html">Quiz</a>
-            <a href="simulator.html">Simulateur</a>
+            <a href="simulator.html" class="active">Simulateur</a>
 
             <button id="theme-toggle" type="button">🌙</button>
         </nav>
     </header>
 
-    <main>
+    <main class="simulator">
 
-        <h2>Simulateur VN-8</h2>
-
-        <p>
-            Simulateur pédagogique d'un processeur 8 bits basé sur
-            l'architecture de Von Neumann.
-        </p>
-
-        <section id="cpu-controls">
-            <h3>Commandes</h3>
-
-            <button id="run" type="button">Run</button>
-            <button id="pause" type="button">Pause</button>
-            <button id="stop" type="button">Stop</button>
-            <button id="step" type="button">Step</button>
-            <button id="clear-memory" type="button">Clear Memory</button>
-        </section>
-
-
-        <section id="cpu-state">
-            <h3>État du processeur</h3>
-
-            <p id="cpu-status">CPU state : Stopped</p>
-        </section>
-
-
-        <section id="registers">
-            <h3>Registres</h3>
-
-            <div class="register">
-                <h4>Program Counter (PC)</h4>
-                <p id="pc-value">PC : 0</p>
+        <section class="simulator-heading">
+            <div>
+                <span class="eyebrow">ENVIRONNEMENT DE SIMULATION</span>
+                <h2>Simulateur VN-8</h2>
+                <p>
+                    Un processeur pédagogique 8 bits basé sur
+                    l'architecture de Von Neumann.
+                </p>
             </div>
 
-            <div class="register">
-                <h4>Instruction Register (IR)</h4>
-                <p id="ir-value">IR : --</p>
-            </div>
-
-            <div class="register">
-                <h4>Accumulator (ACC)</h4>
-                <p id="acc-value">ACC : 0</p>
+            <div class="cpu-status-card">
+                <span class="status-indicator"></span>
+                <div>
+                    <span class="status-label">ÉTAT DU PROCESSEUR</span>
+                    <p id="cpu-status">CPU state : Stopped</p>
+                </div>
             </div>
         </section>
 
+        <div class="simulator-layout">
 
-        <section id="memory">
-            <h3>Mémoire principale</h3>
+            <aside class="sidebar">
 
-            <p>256 octets — Adresses de 0 à 255</p>
+                <section id="cpu-controls" class="panel">
+                    <div class="panel-heading">
+                        <span class="panel-icon">⏵</span>
+                        <h3>Commandes</h3>
+                    </div>
 
-            <div id="memory-display">
+                    <div class="control-grid">
+                        <button id="run" type="button" class="control-button primary-control">
+                            ▶ Run
+                        </button>
 
+                        <button id="pause" type="button" class="control-button">
+                            Ⅱ Pause
+                        </button>
+
+                        <button id="step" type="button" class="control-button">
+                            ⇥ Step
+                        </button>
+
+                        <button id="stop" type="button" class="control-button danger-control">
+                            ■ Stop
+                        </button>
+                    </div>
+
+                    <button id="clear-memory" type="button" class="clear-button">
+                        Effacer la mémoire
+                    </button>
+                </section>
+
+                <section id="registers" class="panel">
+                    <div class="panel-heading">
+                        <span class="panel-icon">▤</span>
+                        <h3>Registres CPU</h3>
+                    </div>
+
+                    <div class="register-list">
+
+                        <div class="register">
+                            <div>
+                                <span class="register-name">PROGRAM COUNTER</span>
+                                <span class="register-description">Prochaine adresse</span>
+                            </div>
+                            <p id="pc-value">PC : 0</p>
+                        </div>
+
+                        <div class="register">
+                            <div>
+                                <span class="register-name">INSTRUCTION REGISTER</span>
+                                <span class="register-description">Instruction courante</span>
+                            </div>
+                            <p id="ir-value">IR : --</p>
+                        </div>
+
+                        <div class="register">
+                            <div>
+                                <span class="register-name">ACCUMULATOR</span>
+                                <span class="register-description">Résultat des opérations</span>
+                            </div>
+                            <p id="acc-value">ACC : 0</p>
+                        </div>
+
+                    </div>
+                </section>
+
+            </aside>
+
+            <section id="memory" class="panel memory-panel">
+
+                <div class="panel-heading memory-heading">
+                    <div>
+                        <span class="eyebrow">MAIN MEMORY</span>
+                        <h3>Mémoire vive — RAM</h3>
+                    </div>
+
+                    <span class="memory-capacity">256 BYTES</span>
+                </div>
+
+                <p class="section-description">
+                    Adresses de 0 à 255 · Chaque case contient un octet.
+                </p>
+
+                <div class="memory-legend">
+                    <span><i class="legend-box"></i> Mémoire</span>
+                    <span><i class="legend-box active-legend"></i> Adresse active</span>
+                </div>
+
+                <div id="memory-display" class="memory-grid">
+                    <!-- Les 256 cases seront générées par JavaScript -->
+                </div>
+
+            </section>
+
+        </div>
+
+        <section id="program-loader" class="panel program-panel">
+
+            <div class="panel-heading">
+                <span class="panel-icon">⌨</span>
+                <div>
+                    <h3>Éditeur de programme</h3>
+                    <p class="section-description">
+                        Écrivez ou importez votre programme assembleur.
+                    </p>
+                </div>
             </div>
-        </section>
-
-        <section id="program-loader">
-            <h3>Chargement du programme</h3>
-
-            <p>Cette zone permettra de charger un programme dans la mémoire.</p>
 
             <textarea
                 id="program-input"
-                placeholder="Exemple : LOAD 10&#10;ADD 11&#10;STORE 12&#10;HALT"
-                rows="6"
+                placeholder="LOADI 5&#10;STORE 10&#10;LOADI 7&#10;ADD 10&#10;STORE 11&#10;HALT"
+                rows="8"
+                spellcheck="false"
             ></textarea>
 
-            <button id="load-program" type="button">Load Program</button>
+            <div class="editor-footer">
+
+                <div class="file-import">
+                    <label for="program-file" class="file-label">
+                        ↑ Importer un fichier .txt
+                    </label>
+                    <input type="file" id="program-file" accept=".txt,text/plain">
+                </div>
+
+                <button id="load-program" type="button" class="compile-button">
+                    Compiler et charger →
+                </button>
+
+            </div>
+
+            <p id="program-status" class="program-status">
+                En attente d'un programme.
+            </p>
+
         </section>
+
+        <footer class="simulator-footer">
+            VN-8 · 8-bit educational CPU · EDVAC project
+        </footer>
 
     </main>
 

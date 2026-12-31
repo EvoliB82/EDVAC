@@ -1,0 +1,441 @@
+.simulator {
+    max-width: 1400px;
+    width: 92%;
+    margin: 40px auto;
+}
+
+.simulator-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.simulator-heading h2 {
+    font-size: 2rem;
+    margin: 5px 0;
+}
+
+.simulator-heading p {
+    color: var(--text-secondary);
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.panel-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+.section-description {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin: 5px 0 15px;
+}
+
+.cpu-status-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 210px;
+    padding: 15px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.status-indicator {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.status-label {
+    color: var(--text-secondary);
+    font-size: 0.68rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.cpu-status-card p {
+    margin: 3px 0 0;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+
+
+.simulator-layout {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.8fr) minmax(0, 2fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+
+.control-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.control-button {
+    padding: 12px 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.primary-control {
+    background: var(--success);
+}
+
+.primary-control:hover {
+    background: #24804e;
+}
+
+.danger-control {
+    background: var(--error);
+}
+
+.danger-control:hover {
+    background: #b93636;
+}
+
+.clear-button {
+    width: 100%;
+    margin-top: 12px;
+    background: var(--surface-secondary);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.clear-button:hover {
+    background: var(--border);
+}
+
+
+.register-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.register {
+    padding: 13px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.register-name {
+    display: block;
+    color: var(--primary);
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.register-description {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    margin-top: 2px;
+}
+
+.register p {
+    margin: 10px 0 0;
+    font-family: monospace;
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+
+
+.memory-panel {
+    min-width: 0;
+}
+
+.memory-heading {
+    justify-content: space-between;
+}
+
+.memory-heading > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.memory-heading .eyebrow {
+    margin-bottom: 2px;
+}
+
+.memory-capacity {
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.75rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.memory-legend {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 14px;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+
+.memory-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-box {
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--background);
+}
+
+.active-legend {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+}
+
+.memory-cell {
+    min-width: 0;
+    padding: 5px 2px;
+    text-align: center;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.memory-cell .memory-address {
+    display: block;
+    color: var(--text-secondary);
+    font-family: monospace;
+    font-size: 0.58rem;
+}
+
+.memory-cell input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 3px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    text-align: center;
+    font-family: monospace;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.memory-cell input:focus {
+    outline: 2px solid var(--primary);
+    border-radius: 3px;
+}
+
+.memory-cell.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+
+
+.program-panel {
+    margin-top: 20px;
+}
+
+.program-panel .panel-heading {
+    align-items: flex-start;
+}
+
+.program-panel .panel-heading > div {
+    min-width: 0;
+}
+
+.program-panel .panel-heading p {
+    margin: 4px 0 0;
+}
+
+#program-input {
+    display: block;
+    width: 100%;
+    min-height: 190px;
+    resize: vertical;
+    padding: 16px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    tab-size: 4;
+}
+
+.editor-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.file-import input {
+    display: block;
+    max-width: 100%;
+    margin-top: 8px;
+    font-size: 0.8rem;
+}
+
+.file-label {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.compile-button {
+    font-weight: bold;
+    padding: 12px 20px;
+}
+
+.program-status {
+    margin: 15px 0 0;
+    padding: 10px 13px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+
+.simulator-footer {
+    padding: 25px 0 5px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+
+
+@media (max-width: 900px) {
+    .simulator-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+@media (max-width: 650px) {
+    .simulator {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .simulator-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cpu-status-card {
+        width: 100%;
+    }
+
+    .sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .memory-grid {
+        gap: 2px;
+    }
+
+    .memory-cell {
+        padding: 3px 0;
+        border-radius: 3px;
+    }
+
+    .memory-cell .memory-address {
+        font-size: 0.48rem;
+    }
+
+    .memory-cell input {
+        font-size: 0.65rem;
+    }
+
+    .editor-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .compile-button {
+        width: 100%;
+    }
+}

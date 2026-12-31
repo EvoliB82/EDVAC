@@ -160,7 +160,7 @@ function executeCommand(instruction) {
         break;
 
     case "STORE":    
-    memory[operande] = acc
+        memory[operande] = acc;
         break;
 
     default:

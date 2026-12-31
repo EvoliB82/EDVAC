@@ -33,7 +33,7 @@ export let cpu = {
     },
 
     decode() {
-        if (!([0x01, 0x02, 0x03, 0xFF].includes(this.registers.ir))) {
+        if (!([0x01, 0x02, 0x03, 0x04, 0xFF].includes(this.registers.ir))) {
             console.warn("L'instruction n'est pas valide");
             this.state.isRunning = false;
             return false;
@@ -65,6 +65,18 @@ export let cpu = {
 
             case 0x03: {
                 let operation = "STORE";
+                let operande = this.getOperand();
+                if (operande === false) {
+                    return false;
+                }
+                return {
+                    operation,
+                    operande
+                }
+            }
+
+            case 0x04: {
+                let operation = "LOADI";
                 let operande = this.getOperand();
                 if (operande === false) {
                     return false;
@@ -146,6 +158,25 @@ export let cpu = {
                     return false;
                 }
                 this.memory[operande] = this.registers.acc;
+                return true;
+            }
+
+            case "LOADI": {
+                let operande = this.state.decodedInstruction.operande;
+                if (
+                !(Number.isFinite(operande) 
+                && 
+                Number.isInteger(operande))
+                ||
+                !(operande >= 0 
+                && 
+                operande < this.memory.length)
+                ) {
+                    console.warn("L'adresse n'est pas un nombre entier valide.");
+                    this.state.isRunning = false;
+                    return false;
+                }
+                this.registers.acc = operande;
                 return true;
             }
 
