@@ -4,8 +4,9 @@ document.addEventListener("DOMContentLoaded", () => {
     initSimulator();
 });
 
-let cpuFrequency = 10;
+let cpuFrequency = 1;
 let executionInterval = null;
+let loadingFrequency = 1;
 const programStatus = document.querySelector("#program-status");
 const programFileInput = document.querySelector("#program-file");
 
@@ -191,14 +192,30 @@ function loadProgram() {
     cpu.clearMemory();
 
     // Chargement du programme en mémoire
-    for (let i = 0; i < machineCode.length; i++) {
+    let i = 0;
+
+    const loadingInterval = setInterval(() => {
         cpu.memory[i] = machineCode[i];
-    }
+        updateMemoryUI();
+
+        i++;
+
+        if (i >= machineCode.length) {
+            clearInterval(loadingInterval);
+            programStatus.textContent = "Programme chargé en mémoire.";
+            updateUI();
+        }
+    }, 1000 / loadingFrequency);
 
     programStatus.textContent = "Code compilé sans erreur.";
 
     updateUI();
     updateMemoryUI();
+
+    document.querySelector("#memory").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 
     return true;
 }
