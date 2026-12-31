@@ -2,97 +2,99 @@
 
 ## Présentation du projet
 
-Ce projet est un site web pédagogique consacré à l'architecture de Von Neumann et à l'ordinateur EDVAC (*Electronic Discrete Variable Automatic Computer*).
+Ce projet est un site web pédagogique consacré à l'architecture de Von Neumann et à l'ordinateur EDVAC.
 
-Son objectif est de présenter le fonctionnement interne d'un ordinateur, depuis ses composants matériels jusqu'à l'exécution des instructions par le processeur.
-
-Le site combine des explications théoriques, des éléments interactifs, un quiz et un simulateur de processeur 8 bits développé en JavaScript.
+Il permet de découvrir le fonctionnement interne d'un ordinateur, ses différents composants et le cycle d'exécution des instructions. Il propose également un simulateur interactif permettant de manipuler un processeur simplifié de 8 bits.
 
 ## Fonctionnalités du site
 
-### 1. Accueil
-Présentation générale du projet et introduction à l'architecture de Von Neumann.
+Le site est composé de plusieurs pages :
 
-### 2. Les composants
-Découverte des principaux éléments d'un ordinateur :
-- Unité de contrôle (Control Unit).
-- Unité arithmétique et logique (ALU).
-- Registres.
-- Mémoire.
-- Entrées et sorties.
+- **Accueil (`index.html`)** : présentation du projet et de l'architecture de Von Neumann.
+- **Composants (`composants.html`)** : découverte des différents composants d'un ordinateur.
+- **Cycle d'instruction (`cycle.html`)** : explication des étapes Fetch, Decode et Execute.
+- **Matériel (`materiel.html`)** : présentation des éléments matériels.
+- **Quiz (`quiz.html`)** : questionnaire interactif pour tester ses connaissances.
+- **Simulateur (`simulator/simulator.html`)** : simulation d'un processeur pédagogique 8 bits, le VN-8.
 
-### 3. Le cycle d'instruction
-Explication des différentes étapes du cycle d'exécution :
-- **Fetch** : récupération de l'instruction en mémoire.
-- **Decode** : décodage de l'instruction.
-- **Execute** : exécution de l'opération demandée.
+## Technologies utilisées
 
-### 4. Le matériel
-Présentation des éléments matériels et de leur rôle dans le fonctionnement d'un ordinateur.
-
-### 5. Quiz
-Un questionnaire interactif permettant de vérifier les connaissances acquises sur l'architecture de Von Neumann.
-
-### 6. Simulateur VN-8
-Un simulateur pédagogique d'un processeur 8 bits développé en JavaScript.
-
-Il permet de manipuler les registres, de charger des programmes en mémoire et d'observer leur exécution.
+- HTML5 : structure des pages.
+- CSS3 : mise en forme et design.
+- JavaScript : interactions et fonctionnement du simulateur.
+- Git et GitHub : gestion du projet et travail collaboratif.
+- GitHub Pages : hébergement du site.
 
 ---
 
-## Documentation du simulateur VN-8
+# Simulateur VN-8
 
-### Présentation
+## Présentation
 
-Le VN-8 est un processeur pédagogique 8 bits conçu pour illustrer le fonctionnement d'un ordinateur basé sur l'architecture de Von Neumann.
+Le simulateur VN-8 reproduit le fonctionnement d'un processeur pédagogique 8 bits inspiré de l'architecture de Von Neumann.
 
-Il possède :
-- Une mémoire de **256 octets**, avec des adresses allant de 0 à 255.
-- Un registre **PC** (Program Counter).
-- Un registre **IR** (Instruction Register).
-- Un registre **ACC** (Accumulator).
-- Un ensemble d'instructions permettant de manipuler les données en mémoire et d'effectuer des opérations arithmétiques.
+Il possède les caractéristiques suivantes :
+
+- Processeur 8 bits.
+- Mémoire RAM de 256 octets, avec des adresses allant de 0 à 255.
+- Registre PC (*Program Counter*) : contient l'adresse de la prochaine instruction.
+- Registre IR (*Instruction Register*) : contient l'instruction en cours.
+- Registre ACC (*Accumulator*) : stocke les résultats des opérations.
+- Cycle d'exécution Fetch – Decode – Execute.
 
 Les instructions et les données sont stockées dans la même mémoire, conformément au principe de l'architecture de Von Neumann.
 
-### Importer et charger un programme
+## Charger un programme
 
-Deux méthodes permettent d'utiliser un programme dans le simulateur.
+Deux méthodes permettent d'écrire un programme :
 
-**Méthode 1 : écrire directement le programme**
+1. **Éditeur intégré** : écrire directement les instructions dans la zone de texte du simulateur.
+2. **Importation d'un fichier** : sélectionner un fichier `.txt` contenant un programme assembleur.
 
-Il suffit de saisir les instructions dans la zone d'édition prévue à cet effet.
+Après avoir écrit ou importé un programme, cliquer sur **« Compiler et charger »**.
 
-**Méthode 2 : importer un fichier**
+Le programme est alors :
+1. Analysé et vérifié par l'assembleur.
+2. Converti en code machine.
+3. Chargé progressivement dans la RAM selon la fréquence de chargement choisie.
 
-Il est également possible d'importer un programme depuis un fichier texte `.txt` :
+Une fois le chargement terminé, le programme peut être exécuté.
 
-1. Cliquer sur le bouton d'importation de fichier.
-2. Sélectionner un fichier `.txt` contenant le programme assembleur.
-3. Le contenu du fichier est automatiquement transféré dans l'éditeur.
-4. Cliquer sur **Compiler et charger** pour compiler le programme et le placer en mémoire.
+## Exemples de programmes
 
-L'importation du fichier ne lance pas automatiquement le programme.
+Le dossier `simulator/exemples/` contient plusieurs fichiers `.txt` proposant des exemples de programmes assembleur compatibles avec le VN-8.
 
-### Jeu d'instructions
+Ces fichiers permettent de découvrir les différentes instructions et de tester le fonctionnement du processeur.
 
-Le VN-8 utilise un petit langage assembleur composé des instructions suivantes :
+Pour les utiliser :
+1. Ouvrir le dossier `simulator/exemples/`.
+2. Choisir et télécharger un fichier `.txt`.
+3. Ouvrir le simulateur VN-8.
+4. Importer le fichier avec le bouton **« Importer un fichier .txt »**.
+5. Cliquer sur **« Compiler et charger »**.
+6. Lancer l'exécution avec **Run** ou avancer instruction par instruction avec **Step**.
+
+## Instructions disponibles
+
+Le VN-8 possède cinq instructions :
 
 | Instruction | Fonction |
 |---|---|
-| `LOAD n` | Charge dans ACC la valeur stockée à l'adresse mémoire n. |
-| `ADD n` | Ajoute à ACC la valeur stockée à l'adresse mémoire n. |
-| `STORE n` | Stocke la valeur de ACC à l'adresse mémoire n. |
+| `LOAD n` | Charge dans ACC la valeur située à l'adresse RAM[n]. |
+| `ADD n` | Ajoute à ACC la valeur située à l'adresse RAM[n]. |
+| `STORE n` | Stocke la valeur de ACC à l'adresse RAM[n]. |
 | `LOADI n` | Charge directement la valeur n dans ACC. |
 | `HALT` | Arrête l'exécution du programme. |
 
-Les opérandes des instructions `LOAD`, `ADD` et `STORE` représentent des adresses mémoire. Pour `LOADI`, l'opérande représente directement une valeur.
+Les opérandes sont des entiers compris entre 0 et 255.
 
-Les valeurs manipulées sont codées sur 8 bits, soit de 0 à 255. Les résultats arithmétiques sont donc limités à cette plage.
+**Différence entre LOAD et LOADI :**
+- `LOAD 10` charge dans ACC le contenu de la case mémoire 10.
+- `LOADI 10` charge directement la valeur 10 dans ACC.
 
-### Exemple de programme
+Les opérations arithmétiques sont limitées à 8 bits : les résultats sont calculés modulo 256.
 
-Voici un programme qui additionne 5 et 7, puis stocke le résultat en mémoire :
+## Exemple de programme
 
 ```asm
 LOADI 5
@@ -103,89 +105,65 @@ STORE 11
 HALT
 ```
 
-**Explication étape par étape :**
+**Explication du fonctionnement :**
 
-1. `LOADI 5` : charge la valeur 5 dans l'accumulateur.
-2. `STORE 10` : enregistre la valeur 5 à l'adresse mémoire 10.
-3. `LOADI 7` : charge la valeur 7 dans l'accumulateur.
-4. `ADD 10` : ajoute à l'accumulateur la valeur contenue à l'adresse 10. L'accumulateur contient maintenant 12.
-5. `STORE 11` : enregistre le résultat 12 à l'adresse mémoire 11.
-6. `HALT` : arrête le processeur.
+| Étape | Instruction | Résultat |
+|---|---|---|
+| 1 | `LOADI 5` | ACC = 5 |
+| 2 | `STORE 10` | RAM[10] = 5 |
+| 3 | `LOADI 7` | ACC = 7 |
+| 4 | `ADD 10` | ACC = 12 |
+| 5 | `STORE 11` | RAM[11] = 12 |
+| 6 | `HALT` | Arrêt du processeur |
 
-À la fin de l'exécution :
-- `ACC = 12`
-- `RAM[10] = 5`
-- `RAM[11] = 12`
+Résultat final :
+- ACC = 12
+- RAM[10] = 5
+- RAM[11] = 12
 
-### Fonctionnement du processeur
-
-Le processeur fonctionne selon le cycle d'instruction de Von Neumann, composé de trois étapes.
-
-**1. Fetch — Récupération**
-
-Le processeur utilise le registre PC pour déterminer l'adresse de la prochaine instruction à récupérer dans la mémoire.
-
-L'instruction est placée dans le registre IR et le PC est incrémenté.
-
-**2. Decode — Décodage**
-
-L'unité de contrôle interprète l'instruction récupérée afin de déterminer quelle opération doit être effectuée et si un opérande doit être récupéré.
-
-**3. Execute — Exécution**
-
-Le processeur effectue l'opération demandée : chargement d'une valeur, addition, stockage en mémoire ou arrêt du programme.
-
-Ce cycle se répète jusqu'à ce qu'une instruction `HALT` soit rencontrée ou qu'une erreur d'exécution interrompe le processeur.
-
-### Commandes du simulateur
+## Commandes du simulateur
 
 | Commande | Fonction |
 |---|---|
-| **Run** | Lance l'exécution automatique du programme. |
-| **Pause** | Met en pause l'exécution. |
-| **Stop** | Arrête l'exécution et réinitialise les registres. |
-| **Step** | Exécute une instruction à la fois. |
-| **Clear Memory** | Efface le contenu de la mémoire. |
+| Run | Lance l'exécution automatique du programme. |
+| Pause | Met en pause l'exécution. |
+| Stop | Arrête le processeur et réinitialise ses registres. |
+| Step | Exécute une seule instruction. |
+| Effacer la mémoire | Vide entièrement la RAM. |
+
+La commande Stop réinitialise les registres du processeur, mais ne vide pas la RAM.
+
+## Fréquences
+
+Le simulateur propose deux réglages indépendants :
+
+- **Fréquence de chargement** : contrôle la vitesse à laquelle les octets du programme sont copiés dans la RAM.
+- **Fréquence du processeur** : contrôle la vitesse d'exécution des instructions en mode Run.
+
+Cela permet d'observer séparément le chargement du programme et son exécution.
 
 ---
 
-## Organisation du travail
-
-Le projet a été réalisé en équipe, avec une répartition des différentes pages et fonctionnalités.
+# Répartition du travail
 
 | Membre | Travail réalisé |
 |---|---|
-| Gabin | `index.html`, `accueil.css` |
-| Anass | `cycle.html`, `cycle.css` |
-| Abde | `components.html`, `components.css` |
-| Thibaud | Tous les autres fichiers et fonctionnalités : simulateur VN-8, moteur CPU, assembleur, quiz, pages restantes, navigation, thème et intégration générale. |
-
-## Technologies utilisées
-
-- **HTML5** : structure des pages web.
-- **CSS3** : mise en forme et adaptation aux différentes tailles d'écran.
-- **JavaScript** : interactions, quiz, navigation et simulateur.
-- **GitHub** : gestion du code source et collaboration.
-- **GitHub Pages** : hébergement du site.
-
-## Accès au projet
-
-Le site est accessible directement en ligne :
-
-https://evolib82.github.io/Page_web/
-
-Le dépôt source est disponible sur GitHub :
-
-https://github.com/EvoliB82/Page_web
-
-Il est également possible de télécharger ou de cloner le dépôt pour exécuter le projet localement.
+| Gabin | `index.html` et `accueil.css` : page d'accueil. |
+| Anass | `cycle.html` et `cycle.css` : page sur le cycle d'instruction. |
+| Abde | `components.html` et `components.css` : page sur les composants. |
+| Thibaud | Simulateur VN-8, moteur CPU, assembleur, quiz, autres pages, navigation, thème et intégration générale. |
 
 ---
 
-## Objectif pédagogique
+# Accès au projet
 
-Ce projet vise à rendre compréhensible une architecture fondamentale de l'informatique.
+- **Site web :** https://evolib82.github.io/Page_web/
+- **Dépôt GitHub :** https://github.com/EvoliB82/Page_web
 
-En associant théorie et pratique, il permet de découvrir comment les instructions et les données sont stockées dans une mémoire commune, comment le processeur les traite et comment les différents composants collaborent pour exécuter un programme.
+---
 
-**Projet réalisé dans le cadre d'un travail scolaire sur l'architecture de Von Neumann et l'EDVAC.**
+# Objectif pédagogique
+
+Ce projet a pour objectif de rendre l'architecture de Von Neumann plus accessible grâce à des explications, des illustrations et des interactions.
+
+Le simulateur VN-8 permet notamment de comprendre concrètement comment un processeur récupère, décode et exécute des instructions, tout en utilisant une mémoire commune pour les programmes et les données.
