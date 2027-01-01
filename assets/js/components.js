@@ -1,4 +1,5 @@
-
+// Je regroupe les informations de tous les composants dans un objet
+// Chaque composant possède un nom, une description et un rôle
 const COMPONENTS = {
     "alu": {
         name: "Unité arithmétique et logique (UAL)",
@@ -59,7 +60,6 @@ const COMPONENTS = {
         description: "Ensemble des dispositifs permettant à l'ordinateur de communiquer avec l'extérieur.",
         role: "Les entrées transmettent des informations à l'ordinateur ; les sorties restituent les résultats."
     },
-
 
     "motherboard": {
         name: "Carte mère",
@@ -134,41 +134,51 @@ const COMPONENTS = {
     }
 };
 
-
-
-
+/**
+ * J'affiche les informations du composant sélectionné.
+ * Je récupère son nom, sa description et son rôle pour les afficher dans le panneau.
+ */
 function displayComponent(componentId) {
+    // Je récupère les informations correspondant à l'identifiant du composant
     const component = COMPONENTS[componentId];
 
+    // Je vérifie que le composant existe dans mon objet
     if (!component) {
         console.warn(`Composant inconnu : ${componentId}`);
         return;
     }
 
+    // Je récupère le panneau destiné à afficher les informations
     const panel = document.querySelector("#component-info");
-   
 
     if (!panel) {
         console.warn("Panneau d'information introuvable.");
         return;
     }
 
+    // Je récupère les éléments HTML qui afficheront les informations
     const title = panel.querySelector("h3");
     const description = panel.querySelector(".description");
     const role = panel.querySelector(".role");
 
+    // Je vérifie que tous les éléments nécessaires sont présents
     if (!title || !description || !role) {
         console.warn("Titre, description ou role introuvable");
         return;
     }
 
+    // J'affiche les informations du composant sélectionné
     title.textContent = component.name;
     description.textContent = component.description;
     role.textContent = component.role;
 }
 
-
+/**
+ * J'initialise le système de sélection des composants.
+ * Je prépare le panneau d'information et j'ajoute un événement à chaque composant.
+ */
 function initComponents() {
+    // Je récupère le panneau d'information
     const panel = document.querySelector("#component-info");
 
     if (!panel) {
@@ -176,32 +186,44 @@ function initComponents() {
         return;
     }
 
+    // Je récupère les éléments qui afficheront les informations
     const title = panel.querySelector("h3");
     const description = panel.querySelector(".description");
     const role = panel.querySelector(".role");
 
+    // Je vérifie que les éléments nécessaires sont présents
     if (!title || !description || !role) {
         console.warn("Titre, descrption ou role introuvable");
         return;
     }
 
+    // Je définis le contenu initial du panneau avant toute sélection
     panel.querySelector("h3").textContent = "Découvrez les composants";
     panel.querySelector(".description").textContent = "Sélectionnez un composant pour découvrir son fonctionnement";
     panel.querySelector(".role").textContent = "";
-    
+
+    // Je récupère tous les composants présents sur la page
     const components = document.querySelectorAll(".component");
 
+    // J'ajoute un événement de clic à chaque composant
     components.forEach((component) => {
         component.addEventListener("click", () => {
+
+            // Je retire la sélection précédente de tous les composants
             components.forEach((element) => {
-                element.classList.remove("selected")
+                element.classList.remove("selected");
             });
-            component.classList.add("selected")
+
+            // Je sélectionne le composant sur lequel l'utilisateur vient de cliquer
+            component.classList.add("selected");
+
+            // J'affiche les informations correspondant à ce composant
             displayComponent(component.id);
-        })
+        });
     });
 }
 
+// J'attends que le document HTML soit entièrement chargé avant d'initialiser les composants
 document.addEventListener("DOMContentLoaded", () => {
     initComponents();
 });

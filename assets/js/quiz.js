@@ -1,3 +1,4 @@
+// Je regroupe toutes les questions du quiz avec leurs réponses et leurs explications
 const QUESTIONS = [
     {
         question: "Quel est le principe fondamental de l'architecture de Von Neumann ?",
@@ -100,6 +101,7 @@ const QUESTIONS = [
         explanation: "Les instructions et les données sont stockées dans une mémoire commune, ce qui caractérise cette architecture."
     },
 
+    // J'ajoute une dernière question spéciale au quiz
     {
         question: "Une fois qu'un ordinateur a terminé tous ses calculs, que mérite-t-il ?",
         answers: [
@@ -112,9 +114,12 @@ const QUESTIONS = [
     }
 ];
 
+// Je stocke la position de la question actuelle et le score du joueur
 let currentQuestionIndex = 0;
 let score = 0;
 let hasAnswered = false;
+
+// Je récupère les différents éléments HTML utilisés par le quiz
 const questionNumberDisplay = document.getElementById("question-number");
 const questionDisplay = document.getElementById("question");
 const answersDisplay = document.getElementById("answers");
@@ -124,29 +129,52 @@ const resultDisplay = document.getElementById("result");
 const scoreDisplay = document.getElementById("score-display");
 const resetButton = document.getElementById("reset-button");
 
+/**
+ * J'affiche la question actuelle et ses différentes réponses.
+ * Je réinitialise également les éléments liés à la question précédente.
+ */
 function displayQuestion() {
     let currentQuestion = QUESTIONS[currentQuestionIndex];
+
+    // Je réinitialise le retour et l'état de la réponse
     feedbackDisplay.textContent = "";
     hasAnswered = false;
+
+    // J'affiche la question et son numéro
     questionDisplay.textContent = currentQuestion.question;
     questionNumberDisplay.textContent = currentQuestionIndex + 1;
+
+    // Je vide les anciennes réponses avant d'afficher les nouvelles
     answersDisplay.innerHTML = "";
+
+    // Je crée un bouton pour chaque réponse possible
     currentQuestion.answers.forEach((answer, index) => {
         const answerButton = document.createElement("button");
         answerButton.textContent = answer;
         answerButton.classList.add("answer");
+
+        // Je vérifie la réponse lorsque l'utilisateur clique sur le bouton
         answerButton.addEventListener("click", () => {
             checkAnswer(index);
         });
+
         answersDisplay.appendChild(answerButton);
     });
 }
 
+/**
+ * Je vérifie la réponse choisie par l'utilisateur.
+ * Je mets à jour le score et j'affiche les corrections.
+ */
 function checkAnswer(userIndex) {
     let currentQuestion = QUESTIONS[currentQuestionIndex];
+
+    // J'empêche l'utilisateur de répondre plusieurs fois à la même question
     if (hasAnswered) {
         return;
     }
+
+    // Je vérifie si la question spéciale a été sélectionnée avec la bonne réponse
     if (currentQuestion?.surprise && userIndex === 2) {
         const video = document.createElement("video");
 
@@ -155,7 +183,10 @@ function checkAnswer(userIndex) {
         video.autoplay = true;
         video.style.width = "100%";
 
+        // J'ajoute l'élément vidéo à la page
         document.body.appendChild(video);
+
+        // Je fais défiler la page jusqu'à la vidéo une fois ses dimensions connues
         video.addEventListener("loadedmetadata", () => {
             video.scrollIntoView({
                 behavior: "smooth",
@@ -163,11 +194,18 @@ function checkAnswer(userIndex) {
             });
         });
     }
-    if(currentQuestion.correctAnswer === userIndex) {
+
+    // J'ajoute un point si la réponse choisie est correcte
+    if (currentQuestion.correctAnswer === userIndex) {
         score += 1;
     }
+
     hasAnswered = true;
+
+    // J'affiche l'explication de la question
     feedbackDisplay.textContent = currentQuestion.explanation;
+
+    // Je colore les réponses pour montrer lesquelles sont correctes ou incorrectes
     currentQuestion.answers.forEach((answer, index) => {
         if (index === currentQuestion.correctAnswer) {
             answersDisplay.children[index].classList.add("correct-answer");
@@ -178,34 +216,49 @@ function checkAnswer(userIndex) {
     });
 }
 
-nextButton.addEventListener("click", () => { 
+// Je passe à la question suivante lorsque l'utilisateur a déjà répondu
+nextButton.addEventListener("click", () => {
     if (hasAnswered) {
+
+        // Je vérifie si toutes les questions ont été parcourues
         if (currentQuestionIndex === QUESTIONS.length - 1) {
             displayResult();
-        } else {
+        }
+        else {
             currentQuestionIndex += 1;
             displayQuestion();
         }
     }
 });
 
+/**
+ * J'affiche l'écran final du quiz avec le score obtenu.
+ */
 function displayResult() {
     document.getElementById("quiz-container").hidden = true;
     resultDisplay.hidden = false;
+
+    // J'affiche le score sous la forme points obtenus / points possibles
     scoreDisplay.textContent = `${score}/${QUESTIONS.length}`;
 }
 
+// Je lance l'affichage de la première question
 displayQuestion();
 
+/**
+ * Je réinitialise le quiz pour permettre à l'utilisateur de recommencer.
+ */
 function reset() {
     currentQuestionIndex = 0;
     score = 0;
     hasAnswered = false;
+
+    // Je réaffiche le quiz et je masque les résultats précédents
     document.getElementById("quiz-container").hidden = false;
     resultDisplay.hidden = true;
-
 }
 
+// Je relance le quiz lorsque l'utilisateur clique sur le bouton recommencer
 resetButton.addEventListener("click", () => {
     reset();
     displayQuestion();
